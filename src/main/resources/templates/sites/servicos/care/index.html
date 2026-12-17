@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!--
+  Template "Care" da categoria Serviços.
+  Variáveis que o controller envia:
+    c        -> SiteContent (conteúdo do site)
+    previa   -> true na prévia (mostra faixa e marca d'água)
+    assets   -> base dos arquivos estáticos (css/js), ex.: "/sites/servicos/care/"
+    img      -> base das ilustrações, ex.: "/ilustracoes/servicos/care/"
+    imgQuery -> cores das ilustrações, ex.: "?p=%230EA5E9&s=%23FACC15"
+    expiraEm, aprovarLink, ajusteLink -> usados só pela faixa da prévia (fragments/previa.html)
+  Os href/src sem "th:" são só para abrir o arquivo direto no navegador (protótipo).
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:style="|--blue: ${c.tema.corPrimaria}; --yellow: ${c.tema.corSecundaria};|">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${c.negocio.nome} · ${c.negocio.cidade}|">Nome do negócio · Natal</title>
+  <meta name="description" th:content="${c.hero.subtitulo}" content="Descrição do negócio">
+  <meta name="robots" content="noindex, nofollow" th:if="${previa}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../../../../static/sites/servicos/care/css/style.css"
+        th:href="${assets + 'css/style.min.css'}">
+</head>
+<body>
+
+<th:block th:if="${previa}">
+  <div th:replace="~{fragments/previa :: faixa}"></div>
+</th:block>
+
+<!-- Ícones (Lucide, licença ISC) usados nos diferenciais -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-equipe" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-ferramenta" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-preco" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></symbol>
+  <symbol id="plano-1" viewBox="0 0 64 64"><path d="M14 34h24l4 24H18ZM22 34V22h8v12M20 22h16l-2-9H22l-6 5M42 36c8-3 14 2 12 10l-4 10h-9M8 12l6 3M7 21h7"/></symbol>
+  <symbol id="plano-2" viewBox="0 0 64 64"><path d="M18 6 30 48M12 52h34l-4-9-24 3ZM30 48l8-3M44 34a11 11 0 1 0 .1 0M44 41a4 4 0 1 0 .1 0M18 6h8"/></symbol>
+  <symbol id="plano-3" viewBox="0 0 64 64"><path d="M10 24 28 8l22 20-18 16ZM26 24c8 4 16 12 18 22 2 6 8 8 12 4M30 34l-10 12M38 40l-8 16M8 48l8-2M12 58l8-6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wide">
+    <a class="logo" href="#inicio" th:text="${c.negocio.nome}">Nome do negócio</a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li th:unless="${#lists.isEmpty(c.diferenciais)}"><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li th:unless="${#lists.isEmpty(c.planos)}"><a href="#planos">Planos</a></li>
+        <li th:unless="${#lists.isEmpty(c.faq)}"><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-outline" href="tel:+5584999999999" th:href="${c.negocio.telefoneLink()}">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <span th:text="${c.negocio.telefoneFormatado()}">(84) 99999-9999</span>
+      </a>
+      <a class="btn btn-yellow" href="#contato" th:href="${c.negocio.whatsappLink()}" target="_blank" rel="noopener">
+        Chamar no WhatsApp <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+      </a>
+    </div>
+    <button class="burger" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <img class="hero-photo" src="../../../../static/sites/servicos/care/img/hero.svg"
+         th:src="${img + 'hero.svg' + imgQuery}" alt="" width="473" height="359" fetchpriority="high">
+    <div class="wide hero-copy">
+      <div class="rating">
+        <div class="avatars">
+          <img src="../../../../static/sites/servicos/care/img/avatar-1.svg" th:src="${img + 'avatar-1.svg' + imgQuery}" alt="" width="40" height="40">
+          <img src="../../../../static/sites/servicos/care/img/avatar-2.svg" th:src="${img + 'avatar-2.svg' + imgQuery}" alt="" width="40" height="40">
+          <img src="../../../../static/sites/servicos/care/img/avatar-3.svg" th:src="${img + 'avatar-3.svg' + imgQuery}" alt="" width="40" height="40">
+        </div>
+        <div>
+          <b th:text="|Atendemos em ${c.negocio.localizacao()}|">Atendemos em Lagoa Nova · Natal</b>
+          <small th:text="${c.negocio.horario}">Seg a Sáb, das 7h às 19h</small>
+        </div>
+        <span class="tag-24h" th:if="${c.negocio.atende24h}">Atendimento 24h</span>
+      </div>
+      <h1 th:text="${c.hero.titulo}">Seu ar-condicionado gelando de novo</h1>
+      <p th:text="${c.hero.subtitulo}">Instalação, limpeza e conserto com técnico no horário marcado.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#contato" th:href="${c.negocio.whatsappLink()}" target="_blank" rel="noopener">
+          <span th:text="${c.hero.cta}">Pedir orçamento</span>
+          <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+        </a>
+        <a class="btn btn-outline" href="#servicos">Ver serviços
+          <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA ANIMADA COM OS SERVIÇOS -->
+  <div class="marquee blue waves-top waves-bottom"
+       th:attr="aria-label=|Nossos serviços: ${#strings.listJoin(c.servicos.![nome], ', ')}|">
+    <div class="marquee-track" aria-hidden="true">
+      <!-- a lista é repetida 2x para a animação não ter emenda -->
+      <div th:each="copia : ${#numbers.sequence(1, 2)}">
+        <th:block th:each="s : ${c.servicos}">
+          <span th:text="${s.nome}">Serviço</span>
+          <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg>
+        </th:block>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFERENCIAIS -->
+  <section class="why" id="diferenciais" th:unless="${#lists.isEmpty(c.diferenciais)}">
+    <header class="section-head">
+      <p class="eyebrow">[ POR QUE ESCOLHER A GENTE ]</p>
+      <h2>Serviço bem feito, <br>do jeito que a sua <br>casa merece</h2>
+      <p th:if="${!#strings.isEmpty(c.sobre)}" th:text="${c.sobre}">Texto sobre o negócio.</p>
+    </header>
+    <div class="container why-grid">
+      <div class="why-col">
+        <article class="feature" th:each="d, st : ${c.diferenciais}" th:if="${st.index < 2}">
+          <svg class="feature-ico" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#i-escudo" th:href="|#i-${d.icone.id()}|"/>
+          </svg>
+          <h3 th:text="${d.titulo}">Diferencial</h3>
+          <p th:text="${d.descricao}">Descrição do diferencial.</p>
+        </article>
+      </div>
+      <img class="why-man" src="../../../../static/sites/servicos/care/img/team-member.svg"
+           th:src="${img + 'team-member.svg' + imgQuery}" alt="" width="400" height="669" loading="lazy">
+      <div class="why-col">
+        <article class="feature" th:each="d, st : ${c.diferenciais}" th:if="${st.index >= 2}">
+          <svg class="feature-ico" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#i-equipe" th:href="|#i-${d.icone.id()}|"/>
+          </svg>
+          <h3 th:text="${d.titulo}">Diferencial</h3>
+          <p th:text="${d.descricao}">Descrição do diferencial.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="services" id="servicos">
+    <header class="section-head">
+      <p class="eyebrow">[ SERVIÇOS ]</p>
+      <h2>Tudo o que você <br>precisa, com quem <br>entende do assunto</h2>
+      <p>Escolha o serviço e chame no WhatsApp. O orçamento é rápido e sem compromisso.</p>
+    </header>
+    <div class="container" data-carousel>
+      <div class="track">
+        <article class="service" th:each="s, st : ${c.servicos}">
+          <img src="../../../../static/sites/servicos/care/img/service-1.svg"
+               th:src="${img + 'service-' + (st.index % 4 + 1) + '.svg' + imgQuery}"
+               th:alt="${s.nome}" alt="Serviço" width="800" height="600" loading="lazy">
+          <h3 th:text="${s.nome}">Instalação de split</h3>
+          <p th:text="${s.descricao}">Descrição do serviço.</p>
+          <div class="service-foot">
+            <strong th:if="${!#strings.isEmpty(s.precoAPartirDe)}" th:text="|A partir de ${s.precoAPartirDe}|">A partir de R$ 80</strong>
+            <a class="btn btn-yellow btn-sm" href="#contato"
+               th:href="${c.negocio.whatsappLink('Olá! Quero um orçamento de ' + s.nome + '.')}" target="_blank" rel="noopener">
+              Pedir orçamento <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="arrows">
+        <button class="arrow" data-prev aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" data-next aria-label="Próximo"><svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA (texto fixo) -->
+  <section class="steps blue waves-top waves-bottom" id="como-funciona">
+    <header class="section-head">
+      <p class="eyebrow">[ COMO FUNCIONA ]</p>
+      <h2>Simples do primeiro <br>contato ao serviço <br>pronto</h2>
+      <p>Sem formulário e sem enrolação: tudo é combinado pelo WhatsApp.</p>
+    </header>
+    <ol class="container grid-3">
+      <li class="step"><span class="step-n">01</span>
+        <div class="zig"><img src="../../../../static/sites/servicos/care/img/step-1.svg" th:src="${img + 'step-1.svg' + imgQuery}" alt="" width="960" height="691" loading="lazy"></div>
+        <h3>Chame no WhatsApp</h3><p>Conte o que você precisa. Se quiser, mande fotos para agilizar.</p></li>
+      <li class="step"><span class="step-n">02</span>
+        <div class="zig"><img src="../../../../static/sites/servicos/care/img/step-2.svg" th:src="${img + 'step-2.svg' + imgQuery}" alt="" width="866" height="606" loading="lazy"></div>
+        <h3>Receba o orçamento</h3><p>Você recebe o valor e escolhe o melhor dia e horário.</p></li>
+      <li class="step"><span class="step-n">03</span>
+        <div class="zig"><img src="../../../../static/sites/servicos/care/img/step-3.svg" th:src="${img + 'step-3.svg' + imgQuery}" alt="" width="832" height="442" loading="lazy"></div>
+        <h3>Serviço feito</h3><p>A equipe vai até você e resolve no horário combinado.</p></li>
+    </ol>
+  </section>
+
+  <!-- PLANOS (opcional) -->
+  <section class="pricing" id="planos" th:unless="${#lists.isEmpty(c.planos)}">
+    <header class="section-head">
+      <p class="eyebrow">[ PLANOS ]</p>
+      <h2>Escolha o plano <br>que combina com <br>você</h2>
+      <p>Valores claros, sem surpresa. Chame no WhatsApp para contratar.</p>
+    </header>
+    <div class="container grid-3 plans">
+      <article class="plan" th:each="p, st : ${c.planos}" th:classappend="${p.destaque} ? 'popular'">
+        <p class="flag" th:if="${p.destaque}">Recomendado</p>
+        <div class="plan-body">
+          <h3 class="pill" th:text="|✦ ${#strings.toUpperCase(p.nome)}|">✦ PLANO</h3>
+          <svg class="plan-art" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <use href="#plano-1" th:href="|#plano-${st.index % 3 + 1}|"/>
+          </svg>
+          <p class="price"><strong th:text="${p.preco}">R$ 89</strong> <span th:text="${p.periodicidade}">/visita</span></p>
+          <p class="plan-desc" th:text="${p.descricao}">Descrição do plano.</p>
+          <a class="btn btn-block" th:classappend="${p.destaque} ? 'btn-yellow' : 'btn-white'"
+             href="#contato" th:href="${c.negocio.whatsappLink('Olá! Tenho interesse no plano ' + p.nome + '.')}" target="_blank" rel="noopener">
+            Quero este plano <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+          </a>
+          <th:block th:unless="${#lists.isEmpty(p.itens)}">
+            <hr><h4>Inclui:</h4>
+            <ul class="list">
+              <li th:each="item : ${p.itens}">
+                <svg class="check" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#check"/></svg>
+                <span th:text="${item}">Item do plano</span>
+              </li>
+            </ul>
+          </th:block>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NÚMEROS (opcional, só dados reais) -->
+  <section class="stats blue waves-top" aria-label="Números" th:unless="${#lists.isEmpty(c.numeros)}">
+    <ul class="container">
+      <li th:each="n : ${c.numeros}"><strong th:text="${n.valor}">500+</strong><span th:text="${n.rotulo}">Clientes atendidos</span></li>
+    </ul>
+  </section>
+
+  <!-- DEPOIMENTOS (opcional, só dados reais) -->
+  <section class="reviews" id="depoimentos" th:unless="${#lists.isEmpty(c.depoimentos)}">
+    <header class="section-head">
+      <p class="eyebrow">[ DEPOIMENTOS ]</p>
+      <h2>O que dizem <br>os nossos <br>clientes</h2>
+      <p>Opiniões de quem já contratou o nosso serviço.</p>
+    </header>
+    <div class="container reviews-grid">
+      <div data-carousel>
+        <div class="track">
+          <figure class="quote" th:each="d : ${c.depoimentos}">
+            <figcaption><span class="mark">&#8220;</span><b th:text="${d.nome}">Nome do cliente</b></figcaption>
+            <blockquote th:text="${d.texto}">Texto do depoimento.</blockquote>
+            <div class="quote-foot">
+              <span class="stars" role="img" th:attr="aria-label=|${d.nota} de 5 estrelas|"
+                    th:text="${#strings.repeat('★', d.nota)}">★★★★★</span>
+            </div>
+          </figure>
+        </div>
+        <div class="arrows">
+          <button class="arrow" data-prev aria-label="Depoimento anterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="arrow" data-next aria-label="Próximo depoimento"><svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg></button>
+        </div>
+      </div>
+      <div class="reviews-photo">
+        <img src="../../../../static/sites/servicos/care/img/testimonial.svg" th:src="${img + 'testimonial.svg' + imgQuery}" alt="" width="704" height="800" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (opcional) -->
+  <section class="faq" id="duvidas" th:unless="${#lists.isEmpty(c.faq)}">
+    <header class="section-head">
+      <p class="eyebrow">[ DÚVIDAS ]</p>
+      <h2>Perguntas <br>frequentes</h2>
+      <p>Não achou o que procurava? Chame no WhatsApp que a gente responde.</p>
+    </header>
+    <div class="faq-list">
+      <details class="faq-item" th:each="f, st : ${c.faq}" th:open="${st.first}">
+        <summary><span th:text="${f.pergunta}">Pergunta?</span>
+          <span class="faq-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span>
+        </summary>
+        <p th:text="${f.resposta}">Resposta.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="cta blue waves-top waves-bottom" id="contato">
+    <div class="container cta-grid">
+      <div>
+        <p class="eyebrow">[ FALE COM A GENTE ]</p>
+        <h2>Peça seu <br>orçamento <br>agora</h2>
+        <p th:text="${c.hero.subtitulo}">Subtítulo do hero.</p>
+        <div class="actions">
+          <a class="btn btn-yellow" href="#" th:href="${c.negocio.whatsappLink()}" target="_blank" rel="noopener">
+            <span th:text="${c.hero.cta}">Pedir orçamento</span>
+            <svg class="ico" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#seta"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+5584999999999" th:href="${c.negocio.telefoneLink()}">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <span th:text="${c.negocio.telefoneFormatado()}">(84) 99999-9999</span>
+          </a>
+        </div>
+      </div>
+      <img src="../../../../static/sites/servicos/care/img/cta.svg" th:src="${img + 'cta.svg' + imgQuery}" alt="" width="738" height="558" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="#inicio" th:text="${c.negocio.nome}">Nome do negócio</a>
+      <p th:text="${c.hero.subtitulo}">Descrição curta do negócio.</p>
+      <ul class="social">
+        <li><a href="#" th:href="${c.negocio.whatsappLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5Z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5.4-7.3-3.4-6.9-6.9l1.6-.5 1 2Z"/></svg></a></li>
+        <li th:if="${!#strings.isEmpty(c.negocio.instagram)}"><a href="#"
+            th:href="|https://instagram.com/${#strings.replace(c.negocio.instagram, '@', '')}|" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".5"/></svg></a></li>
+      </ul>
+    </div>
+    <nav aria-label="Links rápidos">
+      <h2>Navegação</h2>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li th:unless="${#lists.isEmpty(c.diferenciais)}"><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li th:unless="${#lists.isEmpty(c.planos)}"><a href="#planos">Planos</a></li>
+        <li th:unless="${#lists.isEmpty(c.depoimentos)}"><a href="#depoimentos">Depoimentos</a></li>
+        <li th:unless="${#lists.isEmpty(c.faq)}"><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <div class="footer-info">
+      <h2>Atendimento</h2>
+      <ul>
+        <li th:if="${!#strings.isEmpty(c.negocio.endereco)}" th:text="|${c.negocio.endereco}, ${c.negocio.cidade}|">Endereço, Natal</li>
+        <li th:text="${c.negocio.horario}">Seg a Sáb, das 7h às 19h</li>
+        <li><a href="tel:+5584999999999" th:href="${c.negocio.telefoneLink()}" th:text="${c.negocio.telefoneFormatado()}">(84) 99999-9999</a></li>
+        <li th:unless="${#lists.isEmpty(c.bairrosAtendidos)}"
+            th:text="|Bairros: ${#strings.listJoin(c.bairrosAtendidos, ', ')}|">Bairros: Lagoa Nova, Tirol</li>
+      </ul>
+    </div>
+    <nav class="book" aria-label="Serviços">
+      <h2>Serviços</h2>
+      <ul>
+        <li th:each="s : ${c.servicos}"><a href="#contato"
+            th:href="${c.negocio.whatsappLink('Olá! Quero um orçamento de ' + s.nome + '.')}" target="_blank" rel="noopener"
+            th:text="${s.nome}">Serviço</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>Copyright &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> <span th:text="${c.negocio.nome}">Nome do negócio</span></p>
+  </div>
+</footer>
+
+<script src="../../../../static/sites/servicos/care/js/main.js" th:src="${assets + 'js/main.min.js'}"></script>
+</body>
+</html>

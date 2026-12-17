@@ -1,0 +1,48 @@
+{
+  "categoria": "SERVICOS",
+  "negocio": {
+    "nome": "Gelo Ar Climatização",
+    "cidade": "Natal",
+    "bairro": "Lagoa Nova",
+    "whatsapp": "5584999999999",
+    "instagram": "@geloar.natal",
+    "endereco": "Av. Prudente de Morais, 1000",
+    "horario": "Seg a Sáb, das 7h às 19h",
+    "atende24h": false
+  },
+  "hero": {
+    "titulo": "Ar-condicionado gelando de novo, sem dor de cabeça",
+    "subtitulo": "Instalação, limpeza e conserto de ar-condicionado em Natal, com técnico no horário marcado e garantia no serviço.",
+    "cta": "Pedir orçamento"
+  },
+  "servicos": [
+    { "nome": "Instalação de split", "descricao": "Instalação completa com suporte, tubulação e teste de funcionamento.", "precoAPartirDe": "R$ 350" },
+    { "nome": "Limpeza e higienização", "descricao": "Remove fungos e poeira, melhora o ar e reduz o consumo de energia.", "precoAPartirDe": "R$ 120" },
+    { "nome": "Conserto e manutenção", "descricao": "Diagnóstico de falhas, recarga de gás e troca de peças." },
+    { "nome": "Contrato para empresas", "descricao": "Manutenção preventiva programada para escritórios e lojas." }
+  ],
+  "diferenciais": [
+    { "titulo": "Técnico no horário", "descricao": "Você agenda e a gente chega na hora combinada.", "icone": "RELOGIO" },
+    { "titulo": "Garantia de 90 dias", "descricao": "Se der problema no serviço feito, voltamos sem custo.", "icone": "ESCUDO" },
+    { "titulo": "Orçamento sem compromisso", "descricao": "Mande foto do aparelho no WhatsApp e receba o valor.", "icone": "PRECO" },
+    { "titulo": "Equipe treinada", "descricao": "Técnicos experientes, que cuidam da sua casa como se fosse deles.", "icone": "EQUIPE" }
+  ],
+  "bairrosAtendidos": ["Lagoa Nova", "Tirol", "Petrópolis", "Ponta Negra", "Capim Macio", "Candelária"],
+  "sobre": "Somos técnicos de Natal especializados em climatização residencial e comercial. Trabalhamos com todas as marcas.",
+  "faq": [
+    { "pergunta": "Vocês atendem em qual região?", "resposta": "Atendemos Natal e Parnamirim. Confira os bairros no rodapé." },
+    { "pergunta": "Quanto tempo leva uma limpeza?", "resposta": "Em média 1 hora por aparelho." },
+    { "pergunta": "Vocês dão garantia?", "resposta": "Sim, 90 dias de garantia em todos os serviços." }
+  ],
+  "planos": [
+    { "nome": "Limpeza avulsa", "preco": "R$ 120", "periodicidade": "/aparelho", "descricao": "Para quem quer resolver agora, sem contrato.", "itens": ["Higienização completa", "Limpeza do filtro", "Teste de funcionamento"], "destaque": false },
+    { "nome": "Manutenção anual", "preco": "R$ 199", "periodicidade": "/ano", "descricao": "Duas limpezas por ano e prioridade no atendimento.", "itens": ["2 limpezas completas", "Prioridade na agenda", "10% de desconto em consertos"], "destaque": true },
+    { "nome": "Empresas", "preco": "Sob consulta", "periodicidade": "", "descricao": "Contrato de manutenção preventiva para escritórios e lojas.", "itens": ["Visitas programadas", "Relatório técnico", "Atendimento prioritário"], "destaque": false }
+  ],
+  "numeros": [],
+  "depoimentos": [],
+  "tema": {
+    "corPrimaria": "#0EA5E9",
+    "corSecundaria": "#FACC15"
+  }
+}

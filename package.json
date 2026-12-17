@@ -1,0 +1,11 @@
+{
+  "name": "pronto-sites-assets",
+  "private": true,
+  "scripts": {
+    "minify": "esbuild src/main/resources/static/sites/servicos/care/css/style.css --minify --outfile=src/main/resources/static/sites/servicos/care/css/style.min.css && esbuild src/main/resources/static/sites/servicos/care/js/main.js --minify --outfile=src/main/resources/static/sites/servicos/care/js/main.min.js",
+    "watch": "esbuild src/main/resources/static/sites/servicos/care/css/style.css src/main/resources/static/sites/servicos/care/js/main.js --minify --outdir=src/main/resources/static/sites/servicos/care --outbase=src/main/resources/static/sites/servicos/care --entry-names=[dir]/[name].min --watch"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

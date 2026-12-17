@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Incluído só quando previa = true. O site publicado não recebe nada deste arquivo.
+  Variáveis: expiraEm ("22/12"), aprovarLink e ajusteLink (WhatsApp da Pronto).
+-->
+<div th:fragment="faixa">
+  <style>
+    .previa-pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;
+      display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;
+      background:rgba(17,17,17,.92);color:#fff;font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(6px);max-width:calc(100% - 24px);
+      animation:previa-entra .4s ease-out both}
+    .previa-pill b{color:#facc15;font-weight:700}
+    .previa-pill small{color:#cfcfcf;font-size:12px}
+    .previa-pill a{color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+    .previa-aprovar{background:#25d366}
+    .previa-ajuste{background:rgba(255,255,255,.12)}
+    .previa-pill button{background:none;border:0;color:#9a9a9a;font-size:18px;line-height:1;cursor:pointer;padding:4px 8px}
+    @keyframes previa-entra{from{opacity:0;transform:translate(-50%,12px)}}
+    @media (max-width:560px){.previa-pill small{display:none}.previa-pill{gap:6px;padding-left:12px}.previa-pill a{padding:7px 11px}}
+  </style>
+  <div class="previa-pill" role="status">
+    <span><b>Prévia</b> <small th:text="|· disponível até ${expiraEm}|">· disponível até 22/12</small></span>
+    <a class="previa-aprovar" href="#" th:href="${aprovarLink}" target="_blank" rel="noopener">Aprovar</a>
+    <a class="previa-ajuste" href="#" th:href="${ajusteLink}" target="_blank" rel="noopener">Pedir ajuste</a>
+    <button type="button" aria-label="Esconder aviso" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+  <script>
+    /* Barreiras simples contra cópia na prévia (não impedem um usuário avançado). */
+    (function () {
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      document.addEventListener("dragstart", function (e) {
+        if (e.target && e.target.tagName === "IMG") e.preventDefault();
+      });
+      document.addEventListener("keydown", function (e) {
+        var k = (e.key || "").toLowerCase();
+        var ctrl = e.ctrlKey || e.metaKey;
+        var bloquear =
+          e.key === "F12" ||
+          (ctrl && e.shiftKey && (k === "i" || k === "j" || k === "c")) ||
+          (e.metaKey && e.altKey && (k === "i" || k === "j" || k === "c" || k === "u")) ||
+          (ctrl && (k === "u" || k === "s"));
+        if (bloquear) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    })();
+  </script>
+</div>
+</body>
+</html>

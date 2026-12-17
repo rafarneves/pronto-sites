@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    environment:
+      POSTGRES_DB: pronto
+      POSTGRES_USER: pronto
+      POSTGRES_PASSWORD: pronto
+    ports:
+      - '5433:5432'
+    volumes:
+      - pronto-db:/var/lib/postgresql/data
+
+volumes:
+  pronto-db:
