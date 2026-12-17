@@ -1,6 +1,12 @@
 spring:
   application:
     name: pronto-sites
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:sem-chave}
+      chat:
+        model: claude-sonnet-5-5
+        max-tokens: 4096
   docker:
     compose:
       lifecycle-management: start-only   # deixa o Postgres rodando ao parar a app
@@ -13,3 +19,5 @@ app:
   whatsapp: "5584999999999"
   previa:
       dias-validade: 7
+  ia:
+    max-tentativas: 2

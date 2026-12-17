@@ -46,7 +46,7 @@ Cliente aprova  ──►  pagamento via Pix  ──►  site publicado (HTML, C
 | Contrato de conteúdo (`SiteContent`) com validação | Pronto |
 | Template de **Serviços** (Care): prévia, ilustrações recoloridas, minificação | Pronto |
 | Prévia com expiração, `noindex` e proteção contra cópia casual | Pronto |
-| Geração de conteúdo com IA (Spring AI + Claude) | Em andamento |
+| Geração de conteúdo com IA (Spring AI + Claude) | Pronto |
 | Imagens enviadas pelo cliente | Planejado |
 | Publicação estática | Planejado |
 | Bot do WhatsApp e pagamento via Pix | Planejado |
@@ -56,6 +56,7 @@ Cliente aprova  ──►  pagamento via Pix  ──►  site publicado (HTML, C
 
 - **Backend:** Java 21, Spring Boot 4.2, Spring MVC, Thymeleaf
 - **Dados:** PostgreSQL 17, Flyway, `JdbcClient`, conteúdo guardado em `jsonb`
+- **IA:** Spring AI 2.1 com Claude (Anthropic), saída em JSON validada e com nova tentativa automática
 - **Validação:** Jakarta Validation
 - **Assets:** CSS e JS minificados com esbuild
 - **Infra de desenvolvimento:** Docker Compose (o Spring Boot sobe o Postgres sozinho)
@@ -65,6 +66,7 @@ Cliente aprova  ──►  pagamento via Pix  ──►  site publicado (HTML, C
 - JDK 21
 - Docker (Docker Desktop no Windows)
 - Node.js, apenas para minificar CSS e JS dos templates
+- Uma chave da API da Anthropic, para a geração com IA
 
 ## Como rodar
 
@@ -100,12 +102,17 @@ Em `src/main/resources/application.yaml`:
 | `app.base-url` | Endereço usado para montar o link da prévia |
 | `app.whatsapp` | Número que recebe os botões "Aprovar" e "Pedir ajuste" da prévia |
 | `app.previa.dias-validade` | Quantos dias a prévia fica no ar antes de responder `410 Gone` |
+| `app.ia.max-tentativas` | Quantas vezes pedir à IA um conteúdo válido antes de desistir |
+| `spring.ai.anthropic.chat.model` | Modelo da Claude usado para escrever o conteúdo |
+
+A chave da Anthropic é lida da variável de ambiente `ANTHROPIC_API_KEY`. Nunca coloque a chave no código ou no Git.
 
 ## API
 
 | Método | Rota | O que faz |
 |---|---|---|
 | `POST` | `/api/sites` | Cria um site a partir de um `SiteContent` em JSON e devolve o `previewUrl` |
+| `POST` | `/api/sites/gerar` | Recebe um briefing do negócio, a IA escreve o conteúdo e devolve o `previewUrl` |
 | `GET` | `/preview/{id}` | Renderiza a prévia do site |
 | `GET` | `/ilustracoes/{categoria}/{variante}/{arquivo}` | Serve uma ilustração recolorida com as cores do cliente |
 
@@ -119,15 +126,26 @@ curl -X POST http://localhost:8080/api/sites \
 
 A resposta traz o `id`, o `slug` e o `previewUrl`. Abra o link no navegador para ver o site.
 
+Para gerar o conteúdo com IA a partir de um briefing:
+
+```bash
+curl -X POST http://localhost:8080/api/sites/gerar \
+  -H "Content-Type: application/json" \
+  -d @exemplos/briefing-casa-nova.json
+```
+
 ## Estrutura do projeto
 
 ```
 src/main/java/br/com/pronto/sites/
 ├── site/        Domínio: SiteContent, Categoria, repositório JDBC, service e API
+├── ia/          Briefing, prompt e geração do conteúdo com a Claude
+├── erro/        Respostas de erro padronizadas, com os campos inválidos
 └── preview/     Renderização da prévia, minificação de HTML e ilustrações
 
 src/main/resources/
 ├── db/migration/                  Migrações do Flyway
+├── prompts/                       Prompt do sistema de cada categoria (servicos.txt)
 ├── templates/
 │   ├── fragments/previa.html      Faixa flutuante da prévia
 │   └── sites/servicos/care/       Template Thymeleaf da categoria Serviços
@@ -146,12 +164,11 @@ Os templates são HTML válido mesmo sem o Spring: dá para abrir o `index.html`
 
 ## Roadmap
 
-1. Geração de conteúdo com IA a partir de um briefing
-2. Imagens enviadas pelo cliente (logo e fotos), redimensionadas e convertidas
-3. Publicação estática dos sites aprovados
-4. Bot do WhatsApp e cobrança via Pix
-5. Novas categorias de template (saúde, turismo e outras) e variações visuais
-6. Painel administrativo em Angular
+1. Imagens enviadas pelo cliente (logo e fotos), redimensionadas e convertidas
+2. Publicação estática dos sites aprovados
+3. Bot do WhatsApp e cobrança via Pix
+4. Novas categorias de template (saúde, turismo e outras) e variações visuais
+5. Painel administrativo em Angular
 
 ## Licenças
 

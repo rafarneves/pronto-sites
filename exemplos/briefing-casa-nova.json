@@ -1,0 +1,19 @@
+{
+  "categoria": "SERVICOS",
+  "nomeNegocio": "Casa Nova Reparos",
+  "cidade": "Natal",
+  "bairro": "Candelária",
+  "whatsapp": "5584988887777",
+  "instagram": "@casanova.reparos",
+  "endereco": "",
+  "horario": "Seg a Sex, das 8h às 18h",
+  "atende24h": false,
+  "descricao": "Faço pequenos reparos em casas e apartamentos: troca de chuveiro e resistência, instalação de tomadas e interruptores, ajuste de portas, conserto de vazamentos em torneiras e descargas. Trabalho há alguns anos na região e atendo moradores e pequenos comércios.",
+  "diferenciais": "Atendo no mesmo dia quando dá. Levo o material e mostro o valor antes de começar. Deixo tudo limpo no final.",
+  "precos": "Troca de chuveiro a partir de R$ 80. Visita para orçamento R$ 50, que é descontada se o serviço for feito.",
+  "planos": "",
+  "bairrosAtendidos": "Candelária, Capim Macio, Lagoa Nova, Neópolis",
+  "tom": "simpático e direto",
+  "corPrimaria": null,
+  "corSecundaria": null
+}
