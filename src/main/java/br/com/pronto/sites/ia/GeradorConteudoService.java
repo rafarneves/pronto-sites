@@ -38,17 +38,20 @@ public class GeradorConteudoService {
     private final Validator validator;
     private final ResourceLoader recursos;
     private final int maxTentativas;
+    private final boolean simulado;
 
     public GeradorConteudoService(ChatClient.Builder chatBuilder,
                                   JsonMapper json,
                                   Validator validator,
                                   ResourceLoader recursos,
-                                  @Value("${app.ia.max-tentativas:2}") int maxTentativas) {
+                                  @Value("${app.ia.max-tentativas:2}") int maxTentativas,
+                                  @Value("${app.ia.simulado:false}") boolean simulado) {
         this.chat = chatBuilder.build();
         this.json = json;
         this.validator = validator;
         this.recursos = recursos;
         this.maxTentativas = maxTentativas;
+        this.simulado = simulado;
     }
 
     public SiteContent gerar(BriefingSite briefing) {
@@ -59,6 +62,10 @@ public class GeradorConteudoService {
         }
 
         String sistema = carregarPrompt(briefing.categoria());
+
+        if (simulado) {
+            return gerarSimulado(sistema, briefing);
+        }
         String pedido = ConteudoIaTratador.montarPedido(briefing);
 
         String respostaAnterior = null;
@@ -112,6 +119,28 @@ public class GeradorConteudoService {
             log.error("Falha ao chamar a API da IA", e);
             throw new GeracaoIaException("Falha ao chamar a IA. Veja o log do servidor.", e);
         }
+    }
+
+    /**
+     * Modo de testes: NÃO chama a IA (custo zero). Usa o JSON de exemplo do próprio prompt
+     * e aplica os fatos do briefing por cima (nome, WhatsApp, cores...). Os textos ficam os do exemplo.
+     */
+    private SiteContent gerarSimulado(String sistema, BriefingSite briefing) {
+        int inicio = sistema.indexOf("## Exemplo do formato");
+        if (inicio < 0) {
+            throw new IllegalStateException("O prompt não tem a seção '## Exemplo do formato'");
+        }
+        SiteContent exemplo = json.readValue(
+                ConteudoIaTratador.extrairJson(sistema.substring(inicio)), SiteContent.class);
+        SiteContent conteudo = ConteudoIaTratador.aplicarFatos(exemplo, briefing);
+
+        Set<ConstraintViolation<SiteContent>> violacoes = validator.validate(conteudo);
+        if (!violacoes.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Modo simulado gerou conteúdo inválido:\n" + descrever(violacoes));
+        }
+        log.warn("MODO SIMULADO: conteúdo de '{}' gerado sem chamar a IA", briefing.nomeNegocio());
+        return conteudo;
     }
 
     private String carregarPrompt(Categoria categoria) {

@@ -21,3 +21,4 @@ app:
       dias-validade: 7
   ia:
     max-tentativas: 2
+    simulado: true    # true = não chama a IA (testes sem gastar crédito); false = IA de verdade
